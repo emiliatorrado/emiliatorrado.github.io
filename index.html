@@ -1,697 +1,265 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emilia Torrado – ¿Tu propiedad tiene un ciclo sin cerrar?</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --rose-deep: #C97B84;
-      --rose-mid: #E8A8B0;
-      --rose-pale: #F9EEF0;
-      --rose-blush: #FDF5F6;
-      --gold: #C9A96E;
-      --gold-light: #E8D5B0;
-      --ink: #2C2225;
-      --ink-soft: #6B5458;
-      --white: #FFFFFF;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--rose-blush);
-      color: var(--ink);
-      min-height: 100vh;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      background: linear-gradient(160deg, #2C2225 0%, #4A2D32 60%, #C97B84 100%);
-      padding: 64px 24px 80px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 70% 30%, rgba(201,121,132,0.25) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 7vw, 62px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--white);
-      max-width: 680px;
-      margin: 0 auto 16px;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--rose-mid);
-    }
-
-    .hero-sub {
-      font-size: 16px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.75);
-      max-width: 480px;
-      margin: 0 auto 40px;
-      line-height: 1.6;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(201,169,110,0.4);
-      border-radius: 100px;
-      padding: 8px 18px;
-      font-size: 12px;
-      color: var(--gold-light);
-      letter-spacing: 0.5px;
-    }
-
-    .hero-badge span { color: rgba(255,255,255,0.5); }
-
-    /* ── INTRO ── */
-    .intro {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 56px 24px 40px;
-      text-align: center;
-    }
-
-    .intro p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(18px, 3vw, 22px);
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--ink-soft);
-    }
-
-    .intro p strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .divider {
-      width: 48px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--rose-deep), var(--gold));
-      margin: 32px auto;
-      border-radius: 2px;
-    }
-
-    /* ── QUIZ ── */
-    .quiz-section {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 0 24px 64px;
-    }
-
-    .quiz-label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--rose-deep);
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .quiz-card {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 40px 36px;
-      box-shadow: 0 4px 40px rgba(44,34,37,0.08);
-    }
-
-    /* Progress */
-    .progress-bar {
-      height: 3px;
-      background: var(--rose-pale);
-      border-radius: 3px;
-      margin-bottom: 36px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--rose-deep), var(--gold));
-      border-radius: 3px;
-      transition: width 0.4s ease;
-      width: 0%;
-    }
-
-    /* Step */
-    .step { display: none; }
-    .step.active { display: block; }
-
-    .step-num {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--rose-deep);
-      margin-bottom: 12px;
-    }
-
-    .step-q {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 4vw, 26px);
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .step-hint {
-      font-size: 13px;
-      color: var(--ink-soft);
-      margin-bottom: 28px;
-      line-height: 1.5;
-    }
-
-    /* Options */
-    .options { display: flex; flex-direction: column; gap: 12px; }
-
-    .opt {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 20px;
-      border: 1.5px solid var(--rose-pale);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: var(--rose-blush);
-      text-align: left;
-    }
-
-    .opt:hover {
-      border-color: var(--rose-mid);
-      background: var(--rose-pale);
-    }
-
-    .opt.selected {
-      border-color: var(--rose-deep);
-      background: #F9EEF0;
-    }
-
-    .opt-icon {
-      font-size: 20px;
-      flex-shrink: 0;
-      width: 32px;
-      text-align: center;
-    }
-
-    .opt-text {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    /* Input fields */
-    .field-group { display: flex; flex-direction: column; gap: 16px; }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: 8px;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border: 1.5px solid var(--rose-pale);
-      border-radius: 10px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      color: var(--ink);
-      background: var(--rose-blush);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--rose-deep);
-      background: var(--white);
-    }
-
-    .field textarea { resize: vertical; min-height: 80px; }
-
-    /* Nav buttons */
-    .btn-next {
-      margin-top: 28px;
-      width: 100%;
-      padding: 17px;
-      background: linear-gradient(135deg, var(--rose-deep), #A85E68);
-      color: var(--white);
-      border: none;
-      border-radius: 12px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s;
-      letter-spacing: 0.3px;
-    }
-
-    .btn-next:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-next:active { transform: translateY(0); }
-
-    .btn-back {
-      margin-top: 12px;
-      width: 100%;
-      padding: 12px;
-      background: transparent;
-      color: var(--ink-soft);
-      border: none;
-      border-radius: 12px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .btn-back:hover { color: var(--rose-deep); }
-
-    /* ── RESULTADO ── */
-    .result { display: none; text-align: center; }
-    .result.active { display: block; }
-
-    .result-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-
-    .result-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(22px, 5vw, 30px);
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 12px;
-      line-height: 1.3;
-    }
-
-    .result-text {
-      font-size: 15px;
-      color: var(--ink-soft);
-      line-height: 1.65;
-      margin-bottom: 32px;
-      max-width: 440px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .btn-calendly {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, var(--rose-deep), #A85E68);
-      color: var(--white);
-      padding: 18px 36px;
-      border-radius: 14px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.15s;
-      box-shadow: 0 8px 24px rgba(201,123,132,0.35);
-      margin-bottom: 4px;
-    }
-
-    .btn-calendly:hover { opacity: 0.92; transform: translateY(-2px); }
-
-    .btn-wa-sec {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--ink-soft);
-      padding: 10px 20px;
-      border-radius: 10px;
-      border: 1.5px solid var(--rose-pale);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 400;
-      text-decoration: none;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .btn-wa-sec:hover { border-color: var(--rose-mid); color: var(--ink); }
-
-    .wa-icon {
-      width: 22px;
-      height: 22px;
-      fill: white;
-    }
-
-    .result-note {
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--ink-soft);
-      opacity: 0.7;
-    }
-
-    /* ── FIRMA ── */
-    .firma {
-      text-align: center;
-      padding: 40px 24px 56px;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .firma-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .firma-title {
-      font-size: 12px;
-      color: var(--ink-soft);
-      letter-spacing: 0.5px;
-      line-height: 1.6;
-    }
-
-    .firma-divider {
-      width: 32px;
-      height: 1px;
-      background: var(--rose-mid);
-      margin: 16px auto;
-    }
-
-    .firma-legal {
-      font-size: 11px;
-      color: var(--rose-deep);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 480px) {
-      .quiz-card { padding: 28px 20px; }
-      .hero { padding: 52px 20px 68px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
-</head>
-<body>
-
-<!-- HERO -->
-<section class="hero">
-  <p class="hero-eyebrow">Emilia Torrado &nbsp;·&nbsp; Negocios Inmobiliarios</p>
-  <h1>¿Tu propiedad lleva tiempo esperando <em>sin venderse?</em></h1>
-  <p class="hero-sub">A veces no es el precio ni el mercado. Hay casas con historias que necesitan cerrarse antes de pasar a nuevas manos.</p>
-  <div class="hero-badge">
-    <span>🎓</span> Lic. RRHH · Psi. Laboral · Asesora Inmobiliaria
-  </div>
-</section>
-
-<!-- INTRO -->
-<section class="intro">
-  <p>Cada propiedad guarda la energía de quienes la habitaron.<br/>
-  <strong>Los conflictos, las decisiones postergadas, los vínculos sin resolver</strong> — todo eso se siente cuando alguien entra a visitar.</p>
-  <div class="divider"></div>
-  <p>Acompaño a propietarios a <strong>identificar y destrabar esos bloqueos</strong>, para que la venta finalmente fluya.</p>
-</section>
-
-<!-- QUIZ -->
-<section class="quiz-section">
-  <p class="quiz-label">Contame sobre tu propiedad</p>
-
-  <div class="quiz-card">
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress"></div>
-    </div>
-
-    <!-- PASO 1 -->
-    <div class="step active" id="step-1">
-      <p class="step-num">Pregunta 1 de 4</p>
-      <h2 class="step-q">¿Cuánto tiempo lleva tu propiedad en el mercado?</h2>
-      <p class="step-hint">Contá desde que decidiste vender, aunque no siempre haya estado publicada.</p>
-      <div class="options">
-        <div class="opt" data-val="menos3" onclick="selectOpt(this, 1)">
-          <span class="opt-icon">🌱</span>
-          <span class="opt-text">Menos de 3 meses — recién empezando</span>
-        </div>
-        <div class="opt" data-val="3a12" onclick="selectOpt(this, 1)">
-          <span class="opt-icon">⏳</span>
-          <span class="opt-text">Entre 3 meses y un año</span>
-        </div>
-        <div class="opt" data-val="mas1" onclick="selectOpt(this, 1)">
-          <span class="opt-icon">🔒</span>
-          <span class="opt-text">Más de un año — ya me cansé de esperar</span>
-        </div>
-        <div class="opt" data-val="nodecidi" onclick="selectOpt(this, 1)">
-          <span class="opt-icon">💭</span>
-          <span class="opt-text">Todavía no la puse, pero quiero vender</span>
-        </div>
-      </div>
-      <button class="btn-next" onclick="nextStep(1)" id="btn-1" disabled>Continuar →</button>
-    </div>
-
-    <!-- PASO 2 -->
-    <div class="step" id="step-2">
-      <p class="step-num">Pregunta 2 de 4</p>
-      <h2 class="step-q">¿Hay algo emocionalmente pendiente con esa propiedad?</h2>
-      <p class="step-hint">A veces lo sabemos, a veces lo intuimos. No hay respuesta incorrecta.</p>
-      <div class="options">
-        <div class="opt" data-val="separacion" onclick="selectOpt(this, 2)">
-          <span class="opt-icon">💔</span>
-          <span class="opt-text">Una separación o divorcio vinculado a la propiedad</span>
-        </div>
-        <div class="opt" data-val="sucesion" onclick="selectOpt(this, 2)">
-          <span class="opt-icon">🏛️</span>
-          <span class="opt-text">Una sucesión o herencia con conflictos entre herederos</span>
-        </div>
-        <div class="opt" data-val="apego" onclick="selectOpt(this, 2)">
-          <span class="opt-icon">🏡</span>
-          <span class="opt-text">Mucho apego — es difícil soltar aunque quiero vender</span>
-        </div>
-        <div class="opt" data-val="nada" onclick="selectOpt(this, 2)">
-          <span class="opt-icon">✨</span>
-          <span class="opt-text">No que yo sepa, pero algo no termina de fluir</span>
-        </div>
-      </div>
-      <button class="btn-next" onclick="nextStep(2)" id="btn-2" disabled>Continuar →</button>
-      <button class="btn-back" onclick="prevStep(2)">← Volver</button>
-    </div>
-
-    <!-- PASO 3 -->
-    <div class="step" id="step-3">
-      <p class="step-num">Pregunta 3 de 4</p>
-      <h2 class="step-q">¿Qué sentís que necesitás para avanzar?</h2>
-      <p class="step-hint">Elegí lo que más resuene, aunque no lo tengas claro del todo.</p>
-      <div class="options">
-        <div class="opt" data-val="entender" onclick="selectOpt(this, 3)">
-          <span class="opt-icon">🔍</span>
-          <span class="opt-text">Entender por qué no avanza y qué hacer</span>
-        </div>
-        <div class="opt" data-val="precio" onclick="selectOpt(this, 3)">
-          <span class="opt-icon">📊</span>
-          <span class="opt-text">Saber si el precio está bien o hay que ajustarlo</span>
-        </div>
-        <div class="opt" data-val="acompanamiento" onclick="selectOpt(this, 3)">
-          <span class="opt-icon">🫂</span>
-          <span class="opt-text">Alguien que entienda la situación y me acompañe</span>
-        </div>
-        <div class="opt" data-val="todo" onclick="selectOpt(this, 3)">
-          <span class="opt-icon">🌟</span>
-          <span class="opt-text">Todo lo anterior — quiero una mirada integral</span>
-        </div>
-      </div>
-      <button class="btn-next" onclick="nextStep(3)" id="btn-3" disabled>Continuar →</button>
-      <button class="btn-back" onclick="prevStep(3)">← Volver</button>
-    </div>
-
-    <!-- PASO 4 -->
-    <div class="step" id="step-4">
-      <p class="step-num">Último paso</p>
-      <h2 class="step-q">¿Cómo te contacto?</h2>
-      <p class="step-hint">Te respondo personalmente. Sin llamados de un call center.</p>
-      <div class="field-group">
-        <div class="field">
-          <label>Tu nombre</label>
-          <input type="text" id="nombre" placeholder="¿Cómo te llamás?" />
-        </div>
-        <div class="field">
-          <label>WhatsApp</label>
-          <input type="tel" id="telefono" placeholder="Tu número (con código de área)" />
-        </div>
-        <div class="field">
-          <label>Zona / barrio de la propiedad</label>
-          <input type="text" id="zona" placeholder="Ej: Vicente López, San Justo, Almagro..." />
-        </div>
-        <div class="field">
-          <label>¿Está publicada en internet? <span style="font-weight:300;text-transform:none;letter-spacing:0">Pegá el link acá (opcional)</span></label>
-          <input type="text" id="linkpropiedad" placeholder="Ej: zonaprop.com.ar/..." />
-        </div>
-        <div class="field">
-          <label>¿Algo más que quieras contarme? <span style="font-weight:300;text-transform:none;letter-spacing:0">(opcional)</span></label>
-          <textarea id="mensaje" placeholder="Podés escribir lo que quieras, con total confianza."></textarea>
-        </div>
-      </div>
-      <button class="btn-next" onclick="enviar()" id="btn-4">Quiero hablar con Emilia →</button>
-      <button class="btn-back" onclick="prevStep(4)">← Volver</button>
-    </div>
-
-    <!-- RESULTADO -->
-    <div class="result" id="result">
-      <div class="result-icon">🌸</div>
-      <h2 class="result-title">¡Gracias, <span id="result-nombre"></span>!</h2>
-      <p class="result-text">
-        Ya leí tu situación y tengo una idea de lo que puede estar pasando.<br/>
-        El siguiente paso es una <strong>videollamada de 20 minutos</strong> para que me cuentes y veamos cómo puedo ayudarte.
-      </p>
-      <a href="https://calendly.com/emiliatorrado-de/30min" class="btn-calendly" target="_blank">
-        📅 &nbsp;Agendá tu videollamada gratuita
-      </a>
-      <p class="result-note" style="margin-top:16px;margin-bottom:8px;">¿Preferís escribirme directamente?</p>
-      <a href="#" id="wa-link" class="btn-wa-sec" target="_blank">
-        <svg style="width:18px;height:18px;fill:#25D366;flex-shrink:0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        Escribirle a Emilia por WhatsApp
-      </a>
-      <p class="result-note" style="margin-top:16px;">Te respondo en el día 🌸</p>
-    </div>
-
-  </div><!-- /quiz-card -->
-</section>
-
-<!-- FIRMA -->
-<footer class="firma">
-  <p class="firma-name">Emilia Torrado</p>
-  <div class="firma-divider"></div>
-  <p class="firma-title">
-    Lic. en RRHH · Psi. Laboral · Asesora Inmobiliaria<br/>
-    VL Realtor S.R.L. · CUCICBA 7615 · CSI 6609
-  </p>
-  <div class="firma-divider"></div>
-  <p class="firma-legal">Entiendo personas. Acompaño decisiones.</p>
+<title>Emilia Torrado – ¿Tu propiedad tiene un ciclo sin cerrar?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root{--gold:#B8944A;--gold-light:#D4AE68;--deep:#0D1520;--cream:#faf8f4;--text:#1a1a2e;--muted:#6b7280;color-scheme:light;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;}
+nav{position:sticky;top:0;background:rgba(250,248,244,0.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,148,74,0.18);padding:12px max(24px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;z-index:200;}
+.nav-logo{height:34px;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;overflow:hidden;}
+.hero-img{position:relative;overflow:hidden;}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 65%,var(--cream) 100%);}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:60px 48px 60px 28px;}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,54px);font-weight:300;line-height:1.15;color:var(--deep);margin-bottom:18px;text-wrap:balance;}
+h1 em{font-style:italic;color:var(--gold);font-weight:400;}
+.hero-sub{font-size:14px;color:var(--muted);line-height:1.75;max-width:420px;margin-bottom:16px;}
+.hero-creds{font-size:11px;letter-spacing:0.08em;color:rgba(100,100,120,0.7);margin-bottom:28px;font-style:italic;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:#fff;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:14px 28px;border-radius:3px;text-decoration:none;transition:background .2s;border:none;cursor:pointer;}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-ghost{border:1.5px solid var(--gold);color:var(--gold);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:13px 28px;border-radius:3px;text-decoration:none;transition:all .2s;background:transparent;cursor:pointer;}
+.btn-ghost:hover{background:var(--gold);color:#fff;}
+.stats-strip{background:var(--deep);padding:32px max(40px,env(safe-area-inset-left,0px));display:flex;justify-content:center;gap:56px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--gold-light);line-height:1;}
+.stat-l{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:4px;}
+.section{padding:72px max(40px,env(safe-area-inset-left,0px));max-width:1100px;margin:0 auto;padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px));}
+.section-full{padding:72px max(40px,env(safe-area-inset-left,0px));}
+.sec-label{font-size:10px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:300;color:var(--deep);line-height:1.2;margin-bottom:18px;text-wrap:balance;}
+.gold-rule{width:44px;height:2px;background:var(--gold);opacity:.55;margin-bottom:32px;}
+.quiz-wrap{background:#fff;border-radius:14px;padding:40px 44px;box-shadow:0 4px 32px rgba(0,0,0,0.07);max-width:700px;margin:0 auto;}
+.step{display:none;flex-direction:column;gap:14px;}
+.step.active{display:flex;}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--deep);margin-bottom:6px;line-height:1.3;}
+.options{display:flex;flex-direction:column;gap:10px;}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:7px;border:1.5px solid rgba(184,148,74,0.25);cursor:pointer;transition:all .18s;background:#fff;font-size:14px;color:var(--text);text-align:left;}
+.opt:hover,.opt.selected{border-color:var(--gold);background:rgba(184,148,74,0.07);}
+.opt-emoji{font-size:18px;}
+.quiz-progress{display:flex;gap:6px;margin-bottom:28px;}
+.prog-dot{height:3px;flex:1;border-radius:3px;background:rgba(184,148,74,0.2);transition:background .3s;}
+.prog-dot.done{background:var(--gold);}
+.form-row{display:flex;flex-direction:column;gap:14px;}
+.form-row input,.form-row textarea{font-family:'DM Sans',sans-serif;font-size:14px;padding:12px 16px;border-radius:7px;border:1.5px solid rgba(184,148,74,0.25);background:#fff;color:var(--text);outline:none;transition:border .2s;width:100%;}
+.form-row input:focus,.form-row textarea:focus{border-color:var(--gold);}
+.form-row textarea{resize:vertical;min-height:70px;}
+.form-label{font-size:12px;letter-spacing:0.08em;color:var(--muted);margin-bottom:3px;}
+#thanks{display:none;text-align:center;padding:20px 0;}
+#thanks .thanks-icon{font-size:48px;margin-bottom:16px;}
+#thanks h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--deep);margin-bottom:12px;}
+#thanks p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:24px;max-width:420px;margin-left:auto;margin-right:auto;}
+.zones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;}
+.zone-card{background:#fff;border-radius:8px;padding:18px 20px;border-left:3px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+.zone-name{font-weight:600;font-size:14px;color:var(--deep);margin-bottom:3px;}
+.zone-sub{font-size:12px;color:var(--muted);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.about-items{display:flex;flex-direction:column;gap:18px;}
+.about-item{display:flex;gap:14px;align-items:flex-start;}
+.a-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:7px;}
+.a-text{font-size:14px;color:var(--muted);line-height:1.65;}
+.a-text strong{color:var(--deep);font-weight:600;}
+.quote-card{background:#fff;border-radius:12px;padding:36px 32px;box-shadow:0 4px 24px rgba(0,0,0,0.07);border-left:4px solid var(--gold);}
+.quote-card blockquote{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--deep);line-height:1.55;margin-bottom:18px;}
+.quote-attr{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);}
+.contacto-bg{background:var(--deep);color:#fff;padding:72px max(40px,env(safe-area-inset-left,0px));}
+.contacto-bg h2{color:#fff;}
+.contacto-bg .sec-label{color:var(--gold-light);}
+.contact-cards{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+.cc{background:rgba(255,255,255,0.07);border:1px solid rgba(212,174,104,0.22);border-radius:8px;padding:16px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;transition:background .2s;flex:1;min-width:190px;}
+.cc:hover{background:rgba(255,255,255,0.13);}
+.cc-icon{font-size:20px;}
+.cc-type{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);}
+.cc-val{font-size:13px;font-weight:500;}
+footer{background:#070e17;padding:24px max(40px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+footer img{height:26px;filter:brightness(0) invert(1) opacity(.55);}
+footer p{font-size:11px;color:rgba(255,255,255,.28);letter-spacing:.06em;}
+@media(max-width:720px){
+.hero{grid-template-columns:1fr;min-height:auto;}
+.hero-img{height:85vw;}
+.hero-img img{object-position:50% 20%;}
+.hero-img::after{background:linear-gradient(to bottom,transparent 55%,var(--cream) 100%);}
+.hero-text{padding:28px 20px 48px;}
+.about-grid{grid-template-columns:1fr;gap:28px;}
+.nav-links{display:none;}
+.stats-strip{gap:32px;padding:28px 20px;}
+.quiz-wrap{padding:28px 20px;}
+section,.section{padding:52px 20px;}
+}
+</style>
+
+<nav>
+<img class="nav-logo" src="https://emiliatorrado.github.io/logo.png" alt="Emilia Torrado">
+<ul class="nav-links">
+<li><a href="#consulta">Consulta gratuita</a></li>
+<li><a href="#zonas">Zonas</a></li>
+<li><a href="#sobre-mi">Sobre mí</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<div class="hero-img">
+<img src="https://emiliatorrado.github.io/IMG_7915.jpeg" alt="Emilia Torrado">
+</div>
+<div class="hero-text">
+<div class="eyebrow">Emilia Torrado · Asesora Inmobiliaria · Red Suma</div>
+<h1>¿Tu propiedad lleva tiempo<br>esperando <em>sin venderse?</em></h1>
+<p class="hero-sub">El problema no siempre es el precio o el mercado. A veces hay historias sin resolver detrás de una propiedad. Te ayudo a identificarlas y a que la venta fluya.</p>
+<p class="hero-creds">Lic. en RRHH · Psicóloga laboral · Asesora Inmobiliaria</p>
+<div class="cta-row">
+<a class="btn-primary" href="#consulta">Contame sobre tu propiedad</a>
+<a class="btn-ghost" href="https://wa.me/5491164413328" target="_blank">WhatsApp directo</a>
+</div>
+</div>
+</div>
+
+<div class="stats-strip">
+<div class="stat"><div class="stat-n">#2</div><div class="stat-l">Top Seniors Suma · Q3 2026</div></div>
+<div class="stat"><div class="stat-n">#30</div><div class="stat-l">Top Agentes Suma · Q3 2026</div></div>
+<div class="stat"><div class="stat-n">375</div><div class="stat-l">Agentes en la red</div></div>
+</div>
+
+<div class="section-full" id="consulta" style="background:#fff;">
+<div class="section" style="padding-top:0;padding-bottom:0;">
+<div class="sec-label">Consulta gratuita</div>
+<h2>Contame sobre tu propiedad</h2>
+<div class="gold-rule"></div>
+<div class="quiz-wrap">
+<div class="quiz-progress">
+<div class="prog-dot done" id="d1"></div>
+<div class="prog-dot" id="d2"></div>
+<div class="prog-dot" id="d3"></div>
+<div class="prog-dot" id="d4"></div>
+</div>
+<div class="step active" id="s1">
+<div class="step-title">¿Cuánto tiempo lleva tu propiedad en el mercado?</div>
+<div class="options">
+<button class="opt" onclick="next(2,this)"><span class="opt-emoji">🌱</span> Menos de 3 meses</button>
+<button class="opt" onclick="next(2,this)"><span class="opt-emoji">⏳</span> Entre 3 meses y un año</button>
+<button class="opt" onclick="next(2,this)"><span class="opt-emoji">🔒</span> Más de un año</button>
+<button class="opt" onclick="next(2,this)"><span class="opt-emoji">💭</span> Todavía no está publicada</button>
+</div>
+</div>
+<div class="step" id="s2">
+<div class="step-title">¿Hay algo emocionalmente pendiente con esa propiedad?</div>
+<div class="options">
+<button class="opt" onclick="next(3,this)"><span class="opt-emoji">💔</span> Separación o divorcio vinculado a la propiedad</button>
+<button class="opt" onclick="next(3,this)"><span class="opt-emoji">🌿</span> Sucesión o herencia con conflictos</button>
+<button class="opt" onclick="next(3,this)"><span class="opt-emoji">🏠</span> Mucho apego, cuesta soltar</button>
+<button class="opt" onclick="next(3,this)"><span class="opt-emoji">🌀</span> Algo no termina de fluir, sin causa clara</button>
+</div>
+</div>
+<div class="step" id="s3">
+<div class="step-title">¿Qué necesitás para avanzar?</div>
+<div class="options">
+<button class="opt" onclick="next(4,this)"><span class="opt-emoji">🔍</span> Entender por qué no avanza</button>
+<button class="opt" onclick="next(4,this)"><span class="opt-emoji">📊</span> Saber si el precio está bien</button>
+<button class="opt" onclick="next(4,this)"><span class="opt-emoji">🤝</span> Acompañamiento personal</button>
+<button class="opt" onclick="next(4,this)"><span class="opt-emoji">✨</span> Una mirada integral</button>
+</div>
+</div>
+<div class="step" id="s4">
+<div class="step-title">Casi listo — dejame tus datos</div>
+<div class="form-row">
+<div><div class="form-label">Tu nombre</div><input type="text" id="f-name" placeholder="Nombre y apellido"></div>
+<div><div class="form-label">WhatsApp</div><input type="tel" id="f-wa" placeholder="Ej: 11 1234-5678"></div>
+<div><div class="form-label">Zona o barrio de la propiedad</div><input type="text" id="f-zona" placeholder="Ej: Palermo, Pilar, Ramos Mejía…"></div>
+<div><div class="form-label">Link de publicación (opcional)</div><input type="url" id="f-link" placeholder="Zonaprop, Argenprop…"></div>
+<div><div class="form-label">¿Algo más que quieras contarme? (opcional)</div><textarea id="f-extra" placeholder="Contame lo que necesites…"></textarea></div>
+<button class="btn-primary" onclick="enviar()" style="align-self:flex-start;">Enviar consulta →</button>
+</div>
+</div>
+<div id="thanks">
+<div class="thanks-icon">🌸</div>
+<h3>¡Gracias por escribirme!</h3>
+<p>Te voy a responder el mismo día. Mientras tanto, podés agendar una videollamada gratuita de 20 minutos.</p>
+<a class="btn-primary" href="https://calendly.com/emiliatorrado" target="_blank" style="display:inline-block;margin-bottom:14px;">Agendar videollamada gratis →</a><br>
+<a class="btn-ghost" href="https://wa.me/5491164413328" target="_blank" style="display:inline-block;margin-top:8px;">O escribime por WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section-full" style="background:var(--cream);">
+<div class="section" style="padding-top:0;padding-bottom:0;" id="zonas">
+<div class="sec-label">Dónde trabajo</div>
+<h2>Zonas de operación</h2>
+<div class="gold-rule"></div>
+<div class="zones-grid">
+<div class="zone-card"><div class="zone-name">CABA</div><div class="zone-sub">Ciudad Autónoma de Buenos Aires</div></div>
+<div class="zone-card"><div class="zone-name">Zona Norte</div><div class="zone-sub">Pilar · Del Viso · Tortugas · Maschwitz</div></div>
+<div class="zone-card"><div class="zone-name">Zona Oeste</div><div class="zone-sub">Ramos Mejía · Lomas del Mirador · José C. Paz</div></div>
+<div class="zone-card"><div class="zone-name">GBA</div><div class="zone-sub">Gran Buenos Aires y alrededores</div></div>
+</div>
+</div>
+</div>
+
+<div class="section-full" style="background:#fff;" id="sobre-mi">
+<div class="section about-grid" style="padding-top:0;padding-bottom:0;">
+<div>
+<div class="sec-label">Sobre mí</div>
+<h2>Entiendo personas.<br>Acompaño decisiones.</h2>
+<div class="gold-rule"></div>
+<p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:24px;">Soy Emilia Torrado, asesora inmobiliaria de <strong>Red Suma Conexión Inmobiliaria</strong>. Mi formación en RRHH y psicología laboral me permite acompañar de manera diferente a quienes enfrentan operaciones que no fluyen.</p>
+<div class="about-items">
+<div class="about-item"><div class="a-dot"></div><div class="a-text"><strong>Especialista en operaciones complejas:</strong> propiedades que no fluyen, urgencias de venta, situaciones con carga emocional.</div></div>
+<div class="about-item"><div class="a-dot"></div><div class="a-text"><strong>Tasación profesional</strong> con metodología ACM y comparables reales.</div></div>
+<div class="about-item"><div class="a-dot"></div><div class="a-text"><strong>Reconocida Q3 2026:</strong> #2 Top Seniors y #30 Top Agentes entre 375 asesores.</div></div>
+<div class="about-item"><div class="a-dot"></div><div class="a-text"><strong>VL Realtor SRL</strong> · Mat. CUCICBA 7615 · CSI 6609</div></div>
+</div>
+</div>
+<div class="quote-card">
+<blockquote>"Los números son el resultado.<br>Las personas, el verdadero logro."</blockquote>
+<div class="quote-attr">— Emilia Torrado</div>
+</div>
+</div>
+</div>
+
+<div class="contacto-bg" id="contacto">
+<div class="section" style="padding-top:0;padding-bottom:0;">
+<div class="sec-label">Hablemos</div>
+<h2>¿Pensás en vender, tasar o invertir?</h2>
+<div class="gold-rule"></div>
+<p style="color:rgba(255,255,255,0.55);font-size:14px;line-height:1.75;max-width:500px;">Escribime por WhatsApp o por las redes. Respondo el mismo día.</p>
+<div class="contact-cards">
+<a class="cc" href="https://wa.me/5491164413328" target="_blank"><span class="cc-icon">💬</span><div><div class="cc-type">WhatsApp</div><div class="cc-val">11 6441 3328</div></div></a>
+<a class="cc" href="mailto:etorrado@redsuma.com.ar"><span class="cc-icon">✉️</span><div><div class="cc-type">Email</div><div class="cc-val">etorrado@redsuma.com.ar</div></div></a>
+<a class="cc" href="https://instagram.com/emiliatorrado.de" target="_blank"><span class="cc-icon">📸</span><div><div class="cc-type">Instagram</div><div class="cc-val">@emiliatorrado.de</div></div></a>
+<a class="cc" href="https://ar.linkedin.com/in/emilia-torrado-ba324b76" target="_blank"><span class="cc-icon">💼</span><div><div class="cc-type">LinkedIn</div><div class="cc-val">Emilia Torrado</div></div></a>
+</div>
+</div>
+</div>
+
+<footer>
+<img src="https://emiliatorrado.github.io/logo.png" alt="ET">
+<p>© 2026 Emilia Torrado · Asesora Inmobiliaria · Red Suma Conexión Inmobiliaria</p>
 </footer>
 
 <script>
-  // ── ESTADO ──
-  const answers = { q1: null, q2: null, q3: null };
-  const TOTAL = 4;
-
-  // Número de WhatsApp de Emilia (reemplazar con el real)
-  const WA_NUMBER = '5491164413328';
-
-  function updateProgress(step) {
-    const pct = ((step - 1) / TOTAL) * 100;
-    document.getElementById('progress').style.width = pct + '%';
-  }
-
-  function selectOpt(el, step) {
-    const opts = el.parentElement.querySelectorAll('.opt');
-    opts.forEach(o => o.classList.remove('selected'));
-    el.classList.add('selected');
-    answers['q' + step] = el.dataset.val;
-    const btn = document.getElementById('btn-' + step);
-    if (btn) btn.disabled = false;
-  }
-
-  function nextStep(current) {
-    document.getElementById('step-' + current).classList.remove('active');
-    const next = current + 1;
-    document.getElementById('step-' + next).classList.add('active');
-    updateProgress(next);
-    window.scrollTo({ top: document.querySelector('.quiz-card').offsetTop - 24, behavior: 'smooth' });
-  }
-
-  function prevStep(current) {
-    document.getElementById('step-' + current).classList.remove('active');
-    const prev = current - 1;
-    document.getElementById('step-' + prev).classList.add('active');
-    updateProgress(prev);
-    window.scrollTo({ top: document.querySelector('.quiz-card').offsetTop - 24, behavior: 'smooth' });
-  }
-
-  function enviar() {
-    const nombre = document.getElementById('nombre').value.trim();
-    const telefono = document.getElementById('telefono').value.trim();
-    const zona = document.getElementById('zona').value.trim();
-    const mensaje = document.getElementById('mensaje').value.trim();
-    const linkprop = document.getElementById('linkpropiedad').value.trim();
-
-    if (!nombre || !telefono || !zona) {
-      alert('Por favor completá tu nombre, WhatsApp y la zona de la propiedad 🌸');
-      return;
-    }
-
-    // Mapeos de respuestas
-    const q1map = { menos3: 'menos de 3 meses', '3a12': 'entre 3 meses y 1 año', mas1: 'más de 1 año', nodecidi: 'todavía sin publicar pero quiero vender' };
-    const q2map = { separacion: 'separación/divorcio vinculado', sucesion: 'sucesión con conflictos', apego: 'mucho apego emocional', nada: 'algo no fluye (sin causa clara)' };
-    const q3map = { entender: 'entender por qué no avanza', precio: 'validar si el precio es correcto', acompanamiento: 'acompañamiento personalizado', todo: 'mirada integral (todo lo anterior)' };
-
-    const textoWA = encodeURIComponent(
-`Hola Emilia 🌸 Vi tu reel y quiero contarte sobre mi propiedad.
-
-👤 Me llamo: ${nombre}
-📍 Zona: ${zona}
-📱 WhatsApp: ${telefono}
-
-⏳ Tiempo en el mercado: ${q1map[answers.q1] || '-'}
-💭 Situación emocional: ${q2map[answers.q2] || '-'}
-🎯 Lo que necesito: ${q3map[answers.q3] || '-'}
-${linkprop ? '\n🔗 Publicación: ' + linkprop : ''}
-${mensaje ? '\n📝 Comentario: ' + mensaje : ''}
-
-¿Podemos hablar?`
-    );
-
-    const waURL = `https://wa.me/${WA_NUMBER}?text=${textoWA}`;
-
-    // Mostrar resultado
-    document.getElementById('step-4').classList.remove('active');
-    document.getElementById('result-nombre').textContent = nombre;
-    document.getElementById('wa-link').href = waURL;
-    document.getElementById('result').classList.add('active');
-    document.getElementById('progress').style.width = '100%';
-
-    window.scrollTo({ top: document.querySelector('.quiz-card').offsetTop - 24, behavior: 'smooth' });
-  }
-
-  // Init
-  updateProgress(1);
+let answers={};
+function next(step,btn){
+if(btn){btn.classList.add('selected');answers['s'+(step-1)]=btn.innerText.trim();}
+setTimeout(()=>{
+document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+document.getElementById('s'+step).classList.add('active');
+for(let i=1;i<=step;i++)document.getElementById('d'+i).classList.add('done');
+},btn?320:0);
+}
+function enviar(){
+const name=document.getElementById('f-name').value.trim();
+const wa=document.getElementById('f-wa').value.trim();
+if(!name||!wa){alert('Por favor completá tu nombre y WhatsApp.');return;}
+answers.nombre=name;answers.wa=wa;
+answers.zona=document.getElementById('f-zona').value.trim();
+document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+document.getElementById('thanks').style.display='block';
+document.querySelectorAll('.prog-dot').forEach(d=>d.classList.add('done'));
+}
 </script>
-</body>
-</html>
